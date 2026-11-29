@@ -1,0 +1,8 @@
+{
+  "appId": "com.leonidaguide.app",
+  "appName": "Leonida Guide",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#140B24"
+  }
+}
