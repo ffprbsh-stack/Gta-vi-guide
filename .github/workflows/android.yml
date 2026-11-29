@@ -84,3 +84,24 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: out/*
+
+      - name: Publish test APK as a pre-release
+        if: steps.key.outputs.signed == 'false'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: test-build
+          name: Test build (unsigned for Play)
+          prerelease: true
+          make_latest: false
+          body: Latest test APK from main. Install on your phone for testing; not for Google Play.
+          files: out/leonida-guide-TEST.apk
+
+      - name: Save APK to the apk-builds branch
+        run: |
+          cd out
+          git init -q -b apk-builds
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "APK from ${GITHUB_SHA::7} (run ${GITHUB_RUN_NUMBER})"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" apk-builds
